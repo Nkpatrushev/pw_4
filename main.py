@@ -183,6 +183,7 @@ def execute_functions(matrix):
         print("3. Функция 6: Суммы строк и столбцов")
         print("4. Функция 22: Сумма четных элементов")
         print("5. Функция 15: Вычитание последней строки")
+        print("6. Сумма всех элементов")
         print("0. Назад")
         choice = input("Выберите функцию: ").strip()
 
@@ -196,6 +197,11 @@ def execute_functions(matrix):
             func_22_even_sum(matrix)
         elif choice == "5":
             func_15_subtract_last_row(matrix)
+        elif choice == "6":
+            total = 0
+            for row in matrix:
+                total += sum(row)
+            print("Сумма всех элементов:", total)
         elif choice == "0":
             break
         else:
