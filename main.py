@@ -35,6 +35,15 @@ def input_size():
         return 0, 0
 
 
+def read_element(i, j):
+    """Запрашивает одно число, пока пользователь не введёт его правильно."""
+    while True:
+        try:
+            return int(input(f"Элемент [{i}][{j}]: "))
+        except ValueError:
+            print("Введите целое число.")
+
+
 def create_array(rows, cols):
     """Создание массива вручную или автоматически."""
     if rows <= 0 or cols <= 0:
@@ -51,20 +60,13 @@ def create_array(rows, cols):
         if choice == "1":
             new_matrix = []
             print(f"Введите элементы матрицы ({rows}x{cols}):")
-            try:
-                for i in range(rows):
-                    row = []
-                    for j in range(cols):
-                        val = int(input(f"Элемент [{i}][{j}]: "))
-                        row.append(val)
-                    new_matrix.append(row)
-                print("Массив создан")
-                return new_matrix
-            except ValueError:
-                print(
-                    "Ошибка: введено не целое число. "
-                    "Заполнение прервано."
-                )
+            for i in range(rows):
+                row = []
+                for j in range(cols):
+                    row.append(read_element(i, j))
+                new_matrix.append(row)
+            print("Массив создан")
+            return new_matrix
         elif choice == "2":
             new_matrix = [
                 [random.randint(0, 100) for _ in range(cols)]
